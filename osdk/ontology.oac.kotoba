@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-phl
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.phlmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-phl")
+  (:iri-base "https://itonami.cloud/ns/phl-market-entry-compliance#")
+
+  (class :phl-market-entry-compliance/SupplierRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/supplierName :phl-market-entry-compliance/iso3166Code :phl-market-entry-compliance/registrationDate :phl-market-entry-compliance/complianceStatus :phl-market-entry-compliance/isVerified])
+    (:invariant "A SupplierRegistration must always have at least one CompliancePhase linked; complianceStatus cannot be 'verified' unless isVerified is true")
+    (:meaning "governed-entity"))
+
+  (class :phl-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/phaseName :phl-market-entry-compliance/phaseOrder :phl-market-entry-compliance/startedAt :phl-market-entry-compliance/completedAt :phl-market-entry-compliance/isBlocking])
+    (:invariant "A CompliancePhase with isBlocking=true must have completedAt set before any downstream phase can have a non-null startedAt.")
+    (:meaning "workflow-step"))
+
+  (class :phl-market-entry-compliance/StatutoryObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/statuteCode :phl-market-entry-compliance/obligationDescription :phl-market-entry-compliance/sourceUrl :phl-market-entry-compliance/retrievedAt :phl-market-entry-compliance/severity])
+    (:invariant "Every StatutoryObligation must have a non-empty sourceUrl and a retrievedAt timestamp; severity must be in [0.0, 1.0].")
+    (:meaning "legal-basis"))
+
+  (class :phl-market-entry-compliance/RegionalCultureEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/category :phl-market-entry-compliance/itemName :phl-market-entry-compliance/regionCode :phl-market-entry-compliance/sourceUrl :phl-market-entry-compliance/retrievedAt :phl-market-entry-compliance/hasSpecBasis])
+    (:invariant "A RegionalCultureEntry with hasSpecBasis=false must have a null sourceUrl; entries without spec-basis must never be fabricated.")
+    (:meaning "catalog-item"))
+
+  (class :phl-market-entry-compliance/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/decisionType :phl-market-entry-compliance/decisionRationale :phl-market-entry-compliance/decidedAt :phl-market-entry-compliance/isEscalated])
+    (:invariant "A GovernanceRecord with isEscalated=true must have a decisionType of 'escalate'; decidedAt must always be set.")
+    (:meaning "audit-ledger-entry"))
+
+  (class :phl-market-entry-compliance/MarketEntryOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:phl-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :phl-market-entry-compliance/entityId)
+    (:required [:phl-market-entry-compliance/entityId :phl-market-entry-compliance/operationType :phl-market-entry-compliance/initiatedAt :phl-market-entry-compliance/completedAt :phl-market-entry-compliance/successScore :phl-market-entry-compliance/isSimulated])
+    (:invariant "An operation with isSimulated=true must not have any linked SupplierRegistration with a non-null completedAt; successScore must be in [0.0,")
+    (:meaning "operational-transaction"))
+
+  (relation :phl-market-entry-compliance/supplierHasCompliancePhase
+    (:from :phl-market-entry-compliance/SupplierRegistration)
+    (:to :phl-market-entry-compliance/CompliancePhase)
+    (:foreign-key :phl-market-entry-compliance/entityId))
+
+  (relation :phl-market-entry-compliance/compliancePhaseCarriesObligation
+    (:from :phl-market-entry-compliance/CompliancePhase)
+    (:to :phl-market-entry-compliance/StatutoryObligation)
+    (:foreign-key :phl-market-entry-compliance/entityId))
+
+  (relation :phl-market-entry-compliance/governanceRecordDecidesOnSupplier
+    (:from :phl-market-entry-compliance/GovernanceRecord)
+    (:to :phl-market-entry-compliance/SupplierRegistration)
+    (:foreign-key :phl-market-entry-compliance/entityId))
+
+  (relation :phl-market-entry-compliance/marketEntryOperationTouchesSupplier
+    (:from :phl-market-entry-compliance/MarketEntryOperation)
+    (:to :phl-market-entry-compliance/SupplierRegistration)
+    (:foreign-key :phl-market-entry-compliance/entityId))
+
+  (relation :phl-market-entry-compliance/statutoryObligationCitesCultureEntry
+    (:from :phl-market-entry-compliance/StatutoryObligation)
+    (:to :phl-market-entry-compliance/RegionalCultureEntry)
+    (:foreign-key :phl-market-entry-compliance/entityId))
+
+  (action :phl-market-entry-compliance/register-supplier-entry
+    (:target :phl-market-entry-compliance/SupplierRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new supplier registration record in the market-entry pipeline with initial compliance status set to pending."))
+
+  (action :phl-market-entry-compliance/advance-compliance-phase
+    (:target :phl-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks the current compliance phase as completed and triggers evaluation of the next phase in the workflow."))
+
+  (action :phl-market-entry-compliance/record-governance-decision
+    (:target :phl-market-entry-compliance/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a governance decision (approve, reject, escalate, or flag) against a supplier registration with rationale and timestamp."))
+
+  (action :phl-market-entry-compliance/verify-statutory-obligation
+    (:target :phl-market-entry-compliance/StatutoryObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms that a statutory obligation has been verified against its cited source URL and updates the retrievedAt timestamp."))
+
+  (action :phl-market-entry-compliance/simulate-market-entry-operation
+    (:target :phl-market-entry-compliance/MarketEntryOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a market-entry operation in simulation mode to evaluate outcomes without committing to the production store."))
+
+)
