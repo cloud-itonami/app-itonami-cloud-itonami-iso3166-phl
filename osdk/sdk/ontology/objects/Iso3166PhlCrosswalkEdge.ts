@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatutoryObligation } from './StatutoryObligation.js';
+import type { Iso3166PhlConceptNode } from './Iso3166PhlConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegionalCultureEntry {
+export namespace Iso3166PhlCrosswalkEdge {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasSpecBasis'
-    | 'itemName'
-    | 'regionCode'
-    | 'retrievedAt'
-    | 'sourceUrl'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly statutoryObligation: $SingleLinkAccessor<StatutoryObligation>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166PhlConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace RegionalCultureEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace RegionalCultureEntry {
     /**
      *   property status: active
      *
-     *   display name: 'HasSpecBasis'
+     *   display name: 'MappingRelation'
      */
-    readonly hasSpecBasis: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace RegionalCultureEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegionalCultureEntry, RegionalCultureEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166PhlCrosswalkEdge, Iso3166PhlCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegionalCultureEntry.Props = keyof RegionalCultureEntry.Props,
-  > = $Osdk.Instance<RegionalCultureEntry, OPTIONS, K>;
+    K extends keyof Iso3166PhlCrosswalkEdge.Props = keyof Iso3166PhlCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166PhlCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegionalCultureEntry.Props = keyof RegionalCultureEntry.Props,
+    K extends keyof Iso3166PhlCrosswalkEdge.Props = keyof Iso3166PhlCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegionalCultureEntry extends $ObjectTypeDefinition {
+export interface Iso3166PhlCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegionalCultureEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166PhlCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegionalCultureEntry.ObjectSet;
-    props: RegionalCultureEntry.Props;
-    linksType: RegionalCultureEntry.Links;
-    strictProps: RegionalCultureEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegionalCultureEntry';
-    description: 'A catalog entry for Philippine national dishes, protected products, beverages, crafts, festivals, or heritage sites.';
-    displayName: 'Regional Culture Entry';
+    objectSet: Iso3166PhlCrosswalkEdge.ObjectSet;
+    props: Iso3166PhlCrosswalkEdge.Props;
+    linksType: Iso3166PhlCrosswalkEdge.Links;
+    strictProps: Iso3166PhlCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166PhlCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-PHL concepts to external registries.';
+    displayName: 'ISO3166-PHL Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface RegionalCultureEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      statutoryObligation: $ObjectMetadata.Link<StatutoryObligation, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166PhlConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface RegionalCultureEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface RegionalCultureEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasSpecBasis'
+       *   display name: 'MappingRelation'
        */
-      hasSpecBasis: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemName'
+       *   display name: 'OntologyVerificationState'
        */
-      itemName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'TargetConceptCode'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'TargetSchemeCode'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface RegionalCultureEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegionalCultureEntry';
+    rid: 'ri.Iso3166PhlCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegionalCultureEntry = {
+export const Iso3166PhlCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegionalCultureEntry',
+  apiName: 'Iso3166PhlCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegionalCultureEntry',
+    rid: 'ri.Iso3166PhlCrosswalkEdge',
   },
-} satisfies RegionalCultureEntry & { internalDoNotUseMetadata: { rid: string } } as RegionalCultureEntry;
+} satisfies Iso3166PhlCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166PhlCrosswalkEdge;
